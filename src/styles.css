@@ -277,4 +277,30 @@
     background: transparent;
     color: var(--color-foreground);
   }
+
+  /* tiny keyboard chip used in the desk hint */
+  .kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    margin: 0 1px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.2;
+    color: var(--color-foreground);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+  }
+
+  /* slimmer, warmer scrollbar for the reading pane */
+  .desk-pane-scroll::-webkit-scrollbar { width: 6px; }
+  .desk-pane-scroll::-webkit-scrollbar-track { background: transparent; }
+  .desk-pane-scroll::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--ink) 18%, transparent);
+    border-radius: 3px;
+  }
+  .desk-pane-scroll::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--oxide) 55%, transparent);
+  }
 }

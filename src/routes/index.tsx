@@ -1,12 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header, Hero } from "@/components/portfolio/Header";
-import { Section } from "@/components/portfolio/Section";
-import { About, AboutSide } from "@/components/portfolio/About";
-import { Experience, ExperienceSide } from "@/components/portfolio/Experience";
-import { Projects, ProjectsSide } from "@/components/portfolio/Projects";
-import { Skills, SkillsSide } from "@/components/portfolio/Skills";
-import { Blog, BlogSide } from "@/components/portfolio/Blog";
-import { Contact, ContactSide, Footer } from "@/components/portfolio/Contact";
+import { Desk } from "@/components/portfolio/Desk";
+import { Footer } from "@/components/portfolio/Contact";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,24 +37,7 @@ function Index() {
       <Header />
       <main>
         <Hero />
-        <Section id="about" num="01" slug="about" title="A short field guide." side={<AboutSide />}>
-          <About />
-        </Section>
-        <Section id="work" num="02" slug="work" title="Where I've been useful." side={<ExperienceSide />}>
-          <Experience />
-        </Section>
-        <Section id="projects" num="03" slug="projects" title="Two main systems. One smaller tool." side={<ProjectsSide />}>
-          <Projects />
-        </Section>
-        <Section id="stack" num="04" slug="stack" title="The tools I actually reach for." side={<SkillsSide />}>
-          <Skills />
-        </Section>
-        <Section id="writing" num="05" slug="writing" title="Build journals, not announcements." side={<BlogSide />}>
-          <Blog />
-        </Section>
-        <Section id="contact" num="06" slug="contact" title="Send a real message." side={<ContactSide />}>
-          <Contact />
-        </Section>
+        <Desk />
       </main>
       <Footer />
     </div>
