@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { Note } from "./Section";
+
 
 type Post = {
   ref: string;

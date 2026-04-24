@@ -1,4 +1,4 @@
-import { Note } from "./Section";
+
 
 const GROUPS: { label: string; items: string[] }[] = [
   { label: "languages",   items: ["Rust 2024", "Python", "C++", "Kotlin", "TypeScript"] },

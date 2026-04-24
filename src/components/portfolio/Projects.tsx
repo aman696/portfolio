@@ -1,6 +1,6 @@
 import { Github, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { Note } from "./Section";
+
 
 type Status = "ok" | "warn" | "stub";
 
