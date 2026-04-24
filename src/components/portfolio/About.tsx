@@ -1,5 +1,3 @@
-import { Note } from "./Section";
-
 export function About() {
   return (
     <div className="space-y-6 text-pretty text-[15px] leading-relaxed text-foreground/85">
@@ -36,14 +34,5 @@ export function About() {
 }
 
 export function AboutSide() {
-  return (
-    <>
-      <Note k="reads"  v="papers, source" />
-      <Note k="avoids" v="hype, fluff" />
-      <Note k="writes" v="changelogs, not launches" />
-      <div className="my-2 rule-h" />
-      <Note k="github"   v={<a className="link" href="https://github.com/aman696" target="_blank" rel="noreferrer noopener">aman696</a>} />
-      <Note k="hashnode" v={<a className="link" href="https://hashnode.com/@PrivacyAman" target="_blank" rel="noreferrer noopener">@PrivacyAman</a>} />
-    </>
-  );
+  return null;
 }

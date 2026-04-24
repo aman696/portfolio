@@ -1,9 +1,7 @@
-import { Mail, Phone, Github, BookOpen, ArrowUpRight } from "lucide-react";
-import { Note } from "./Section";
+import { Mail, Github, BookOpen, ArrowUpRight } from "lucide-react";
 
 const LINKS = [
   { icon: Mail,     label: "caman1744@gmail.com",      href: "mailto:caman1744@gmail.com" },
-  { icon: Phone,    label: "+91 98698 36003",          href: "tel:+919869836003" },
   { icon: Github,   label: "github.com/aman696",       href: "https://github.com/aman696" },
   { icon: BookOpen, label: "hashnode/@PrivacyAman",    href: "https://hashnode.com/@PrivacyAman" },
 ];
@@ -65,45 +63,16 @@ export function Contact() {
 }
 
 export function ContactSide() {
-  return (
-    <>
-      <Note k="reply"   v="≤ 48 h, usually" />
-      <Note k="prefers" v="async · email" />
-      <Note k="tz"      v="IST · UTC+5:30" />
-      <div className="my-2 rule-h" />
-      <Note k="not"     v="recruiters w/ no JD" />
-    </>
-  );
+  return null;
 }
 
 export function Footer() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto grid max-w-6xl grid-cols-12 gap-x-6 px-4 py-10 sm:px-6">
-        <div className="col-span-12 md:col-span-2">
-          <div className="font-mono text-[11px] tabular text-muted-foreground">§ EOF</div>
-        </div>
-        <div className="col-span-12 grid grid-cols-1 gap-6 font-mono text-[11px] tabular text-muted-foreground sm:grid-cols-3 md:col-span-10">
-          <div>
-            <div className="text-foreground">© 2026 Aman Chaturvedi</div>
-            <div className="mt-1">Kalyan, IN · IST (UTC+5:30)</div>
-          </div>
-          <div>
-            <div className="mb-2 text-foreground">elsewhere</div>
-            <a href="https://github.com/aman696" target="_blank" rel="noreferrer noopener" className="link block">github.com/aman696</a>
-            <a href="https://hashnode.com/@PrivacyAman" target="_blank" rel="noreferrer noopener" className="link block">hashnode/@PrivacyAman</a>
-            <a href="mailto:caman1744@gmail.com" className="link block">caman1744@gmail.com</a>
-          </div>
-          <div>
-            <div className="mb-2 text-foreground">colophon</div>
-            <div>Inter Tight + JetBrains Mono.</div>
-            <div>React + TanStack Start.</div>
-            <div>Hand-built. No analytics.</div>
-            <div className="mt-2">
-              <a href="#index" className="link">↑ back to index</a>
-            </div>
-          </div>
-        </div>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 font-mono text-[11px] tabular text-muted-foreground sm:px-6">
+        <div className="text-foreground">© 2026 Aman Chaturvedi</div>
+        <div>Mumbai, IN · IST (UTC+5:30)</div>
+        <a href="#index" className="link">↑ back to index</a>
       </div>
     </footer>
   );
