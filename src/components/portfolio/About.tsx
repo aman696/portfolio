@@ -38,12 +38,11 @@ export function About() {
 export function AboutSide() {
   return (
     <>
-      <Note k="based"  v="Kalyan, MH" />
-      <Note k="degree" v="B.Tech CS · 2025" />
       <Note k="reads"  v="papers, source" />
       <Note k="avoids" v="hype, fluff" />
+      <Note k="writes" v="changelogs, not launches" />
       <div className="my-2 rule-h" />
-      <Note k="github"  v={<a className="link" href="https://github.com/aman696" target="_blank" rel="noreferrer noopener">aman696</a>} />
+      <Note k="github"   v={<a className="link" href="https://github.com/aman696" target="_blank" rel="noreferrer noopener">aman696</a>} />
       <Note k="hashnode" v={<a className="link" href="https://hashnode.com/@PrivacyAman" target="_blank" rel="noreferrer noopener">@PrivacyAman</a>} />
     </>
   );
