@@ -157,13 +157,14 @@ export function Desk() {
             can read everything without scrolling the page. */}
         <div className="hidden md:grid md:grid-cols-12 md:gap-x-6">
           {/* LEFT: § id rail + index */}
-          <aside className="col-span-3 py-10 lg:col-span-3">
-            <div className="font-mono text-[11px] tabular text-muted-foreground">
-              § desk / index
+          <aside className="col-span-3 py-8 lg:col-span-3">
+            <div className="flex items-baseline justify-between font-mono text-[11px] tabular text-muted-foreground">
+              <span>§ index</span>
+              <span className="text-oxide">{String(idx + 1).padStart(2, "0")} / {String(ENTRIES.length).padStart(2, "0")}</span>
             </div>
 
             <ol
-              className="mt-6 divide-y divide-border border-y border-border"
+              className="mt-4 divide-y divide-border border-y border-border"
               role="tablist"
               aria-label="Sections"
             >
@@ -178,7 +179,7 @@ export function Desk() {
                       aria-controls="desk-pane"
                       onClick={() => select(e.id)}
                       className={[
-                        "group block w-full px-1 py-3 text-left transition-colors",
+                        "group block w-full px-1 py-2.5 text-left transition-colors",
                         isActive ? "bg-muted/40" : "hover:bg-muted/30",
                       ].join(" ")}
                     >
@@ -203,7 +204,7 @@ export function Desk() {
                           </span>
                         ) : null}
                       </div>
-                      <div className="mt-1 pl-6 font-mono text-[10.5px] tabular text-muted-foreground">
+                      <div className="mt-0.5 pl-6 font-mono text-[10.5px] tabular text-muted-foreground">
                         {e.meta}
                       </div>
                     </button>
@@ -213,14 +214,9 @@ export function Desk() {
             </ol>
 
             {/* keyboard hint */}
-            <div className="mt-6 space-y-1 font-mono text-[10.5px] tabular text-muted-foreground">
-              <div>
-                <kbd className="kbd">1</kbd>–<kbd className="kbd">6</kbd> jump
-              </div>
-              <div>
-                <kbd className="kbd">j</kbd>/<kbd className="kbd">k</kbd> next /
-                prev
-              </div>
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10.5px] tabular text-muted-foreground">
+              <span><kbd className="kbd">1</kbd>–<kbd className="kbd">6</kbd> jump</span>
+              <span><kbd className="kbd">j</kbd>/<kbd className="kbd">k</kbd> next</span>
             </div>
           </aside>
 
