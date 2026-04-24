@@ -1,60 +1,68 @@
 import { Github, Mail, BookOpen } from "lucide-react";
 
 const NAV = [
-  { href: "#about", label: "About", num: "01" },
-  { href: "#experience", label: "Experience", num: "02" },
-  { href: "#projects", label: "Work", num: "03" },
-  { href: "#skills", label: "Stack", num: "04" },
-  { href: "#blog", label: "Writing", num: "05" },
-  { href: "#contact", label: "Contact", num: "06" },
+  { href: "#index", label: "index", num: "00" },
+  { href: "#about", label: "about", num: "01" },
+  { href: "#work", label: "work", num: "02" },
+  { href: "#projects", label: "projects", num: "03" },
+  { href: "#stack", label: "stack", num: "04" },
+  { href: "#writing", label: "writing", num: "05" },
+  { href: "#contact", label: "contact", num: "06" },
 ];
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
-        <a href="#top" className="group flex items-baseline gap-2 font-mono text-sm">
-          <span className="inline-block h-2 w-2 rounded-full bg-accent-rust" />
-          <span className="font-semibold tracking-tight text-foreground">aman.chaturvedi</span>
-          <span className="hidden text-muted-foreground sm:inline">— engineer</span>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+      <div className="mx-auto grid max-w-6xl grid-cols-12 items-center gap-x-6 px-4 py-3 sm:px-6">
+        <a
+          href="#index"
+          className="col-span-6 flex items-baseline gap-2 font-mono text-[12px] md:col-span-3"
+        >
+          <span className="dot dot-ok" aria-hidden />
+          <span className="font-semibold tracking-tight text-foreground">
+            aman.chaturvedi
+          </span>
+          <span className="hidden text-muted-foreground sm:inline">/ engineer</span>
         </a>
-        <nav className="hidden items-center gap-1 font-mono text-xs md:flex">
+
+        <nav className="col-span-6 hidden justify-center font-mono text-[11px] md:col-span-6 md:flex">
           {NAV.map((n) => (
             <a
               key={n.href}
               href={n.href}
-              className="group flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="group flex items-baseline gap-1.5 px-3 py-1 text-muted-foreground transition-colors hover:text-foreground"
             >
-              <span className="text-accent-rust">{n.num}</span>
+              <span className="text-oxide tabular">{n.num}</span>
               <span>{n.label}</span>
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-3 text-muted-foreground">
+
+        <div className="col-span-6 flex items-center justify-end gap-3 text-muted-foreground md:col-span-3">
           <a
             aria-label="GitHub"
             href="https://github.com/aman696"
             target="_blank"
             rel="noreferrer noopener"
-            className="transition-colors hover:text-accent-rust"
+            className="transition-colors hover:text-oxide"
           >
-            <Github size={16} />
+            <Github size={15} />
           </a>
           <a
             aria-label="Hashnode"
             href="https://hashnode.com/@PrivacyAman"
             target="_blank"
             rel="noreferrer noopener"
-            className="transition-colors hover:text-accent-rust"
+            className="transition-colors hover:text-oxide"
           >
-            <BookOpen size={16} />
+            <BookOpen size={15} />
           </a>
           <a
             aria-label="Email"
             href="mailto:caman1744@gmail.com"
-            className="transition-colors hover:text-accent-rust"
+            className="transition-colors hover:text-oxide"
           >
-            <Mail size={16} />
+            <Mail size={15} />
           </a>
         </div>
       </div>
@@ -62,69 +70,88 @@ export function Header() {
   );
 }
 
+/**
+ * Hero: a /index.spec block. No headline poetry. Pure metadata sheet
+ * with a one-paragraph mission statement.
+ */
 export function Hero() {
   return (
-    <section id="top" className="relative">
-      <div className="mx-auto max-w-6xl px-6 pt-20 pb-16 sm:pt-28 sm:pb-20">
-        <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-          <span className="h-px w-10 bg-foreground" />
-          <span>Folio №&nbsp;01 — 2026</span>
-          <span className="caret text-accent-rust">▍</span>
-        </div>
+    <section id="index" className="border-b border-border">
+      <div className="mx-auto grid max-w-6xl grid-cols-12 gap-x-6 px-4 pb-14 pt-16 sm:px-6 sm:pb-20 sm:pt-24">
+        {/* left rail */}
+        <aside className="col-span-12 md:col-span-2">
+          <div className="font-mono text-[11px] tabular text-muted-foreground">
+            § 00 / index
+          </div>
+        </aside>
 
-        <h1 className="mt-10 font-serif text-[clamp(2.6rem,8.5vw,7rem)] font-medium leading-[0.95] tracking-[-0.03em] text-balance">
-          I build software that
-          <br />
-          <em className="font-serif italic text-accent-rust">notices</em> what
-          others <span className="marker-rust">ignore.</span>
-        </h1>
+        <div className="col-span-12 md:col-span-7">
+          <div className="font-mono text-[11px] tabular text-muted-foreground">
+            <span className="text-foreground">/index.spec</span>{" "}
+            <span className="caret text-oxide">▍</span>
+          </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-12">
-          <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground md:col-span-7">
-            I'm <span className="text-foreground">Aman Chaturvedi</span> — an engineer
-            working at the seams of signal processing, systems programming, and
-            privacy. Right now I'm writing a browser engine in Rust from scratch and
-            a rule-based AI image detector that deliberately avoids deep learning.
-            I'd rather read source than read marketing pages.
+          <h1 className="mt-6 max-w-3xl text-balance text-[clamp(2.4rem,6vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-foreground">
+            Aman Chaturvedi —
+            <span className="text-muted-foreground"> systems engineer</span>{" "}
+            building privacy-first software in Rust and classical signal
+            processing in Python.
+          </h1>
+
+          <p className="mt-8 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">
+            Right now I'm writing{" "}
+            <a className="link" href="#projects">Ferrum</a>, a browser engine
+            from scratch in Rust where privacy is an architectural constraint —
+            not a feature toggle — and an{" "}
+            <a className="link" href="#projects">AI image detector</a> that
+            deliberately avoids a deep-learning backbone. I'd rather ship a
+            tool that's honest about its 84.8% than one that quotes 99.2% on
+            data it'll never see in the wild.
           </p>
-          <div className="space-y-3 font-mono text-xs md:col-span-4 md:col-start-9">
-            <Stat k="Based" v="Kalyan, IN" />
-            <Stat k="Now" v="Open to roles" />
-            <Stat k="Stack" v="Rust · Python · Kotlin" />
-            <Stat k="Writing" v="aidetector.hashnode.dev" />
+
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <a href="#projects" className="btn btn-solid">
+              <span>view projects</span>
+              <span aria-hidden>→</span>
+            </a>
+            <a href="#writing" className="btn">
+              read writing
+            </a>
+            <a
+              href="https://github.com/aman696"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="btn"
+            >
+              <Github size={13} aria-hidden />
+              <span>github.com/aman696</span>
+            </a>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center gap-3 font-mono text-sm">
-          <a
-            href="#projects"
-            className="group inline-flex items-center gap-2 rounded-sm bg-foreground px-5 py-3 text-background transition-transform hover:-translate-y-0.5"
-          >
-            See selected work
-            <span className="transition-transform group-hover:translate-x-1">→</span>
-          </a>
-          <a
-            href="#blog"
-            className="inline-flex items-center gap-2 rounded-sm border border-foreground px-5 py-3 transition-colors hover:bg-foreground hover:text-background"
-          >
-            Read the field notes
-          </a>
-        </div>
-      </div>
-
-      <div className="pointer-events-none absolute right-6 top-24 hidden font-mono text-[10px] uppercase tracking-widest text-muted-foreground md:block">
-        <div>lat 19.2433°</div>
-        <div>lng 73.1305°</div>
+        {/* right rail: spec sheet */}
+        <aside className="col-span-12 mt-10 md:col-span-3 md:mt-0">
+          <dl className="space-y-2 border-l border-border pl-4 font-mono text-[11px] tabular leading-relaxed">
+            <Spec k="role"      v="systems engineer" />
+            <Spec k="based"     v="Kalyan, IN · IST" />
+            <Spec k="degree"    v="B.Tech CS, 2025" />
+            <Spec k="focus"     v="rust / dsp / privacy" />
+            <Spec k="languages" v="rust · python · kotlin" />
+            <Spec k="status"    v={<span className="text-oxide">open to roles</span>} />
+            <Spec k="email"     v={<a className="link text-foreground" href="mailto:caman1744@gmail.com">caman1744@gmail.com</a>} />
+            <Spec k="rev"       v="2026.04 · v1" />
+          </dl>
+        </aside>
       </div>
     </section>
   );
 }
 
-function Stat({ k, v }: { k: string; v: string }) {
+function Spec({ k, v }: { k: string; v: React.ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-border pb-2">
-      <span className="text-muted-foreground">{k}</span>
-      <span className="text-foreground">{v}</span>
+    <div className="flex justify-between gap-4">
+      <dt className="text-muted-foreground">{k}</dt>
+      <dd className="text-right text-foreground">{v}</dd>
     </div>
   );
 }
