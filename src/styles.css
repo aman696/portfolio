@@ -151,10 +151,18 @@
     color: var(--color-foreground);
     font-feature-settings: "ss01", "cv11", "tnum";
     text-rendering: optimizeLegibility;
-    /* faint blueprint baseline grid — almost imperceptible */
+    /* Layered warm paper texture:
+     *  1. faint ledger baseline rule every 32px
+     *  2. soft warm vignette so edges feel aged
+     *  3. micro speckle via two offset radial gradients (parchment grain)
+     */
     background-image:
-      linear-gradient(to bottom, oklch(0.18 0.04 250 / 0.025) 1px, transparent 1px);
-    background-size: 100% 32px;
+      linear-gradient(to bottom, oklch(0.235 0.028 50 / 0.04) 1px, transparent 1px),
+      radial-gradient(ellipse at top, transparent 55%, oklch(0.45 0.05 45 / 0.07) 100%),
+      radial-gradient(circle at 20% 30%, oklch(0.4 0.04 50 / 0.025) 0.5px, transparent 1px),
+      radial-gradient(circle at 70% 65%, oklch(0.4 0.04 50 / 0.025) 0.5px, transparent 1px);
+    background-size: 100% 32px, 100% 100%, 7px 7px, 11px 11px;
+    background-attachment: local, fixed, fixed, fixed;
   }
 
   ::selection {
