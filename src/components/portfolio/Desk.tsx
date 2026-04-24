@@ -1,33 +1,28 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { About, AboutSide } from "./About";
-import { Experience, ExperienceSide } from "./Experience";
-import { Projects, ProjectsSide } from "./Projects";
-import { Skills, SkillsSide } from "./Skills";
-import { Blog, BlogSide } from "./Blog";
-import { Contact, ContactSide } from "./Contact";
+import { About } from "./About";
+import { Experience } from "./Experience";
+import { Projects } from "./Projects";
+import { Skills } from "./Skills";
+import { Blog } from "./Blog";
+import { Contact } from "./Contact";
 
 /**
  * Desk — "reading desk" layout.
  *
- * Replaces six stacked sections with a single panel:
- *   left  = index of entries (TOC) — always visible, click to switch
- *   right = the active entry's content, scrolls internally if it overflows
- *
- * The whole thing fits in one viewport on desktop; the URL hash drives state
- * so deep-links and browser back/forward still work. On mobile it degrades to
- * an accordion (one entry expanded at a time, no big page scroll).
+ * Left = index of entries (TOC). Right = active entry's content.
+ * URL hash drives state so deep-links and back/forward work.
+ * Mobile degrades to an accordion.
  */
 
 type EntryId = "about" | "work" | "projects" | "stack" | "writing" | "contact";
 
 type Entry = {
   id: EntryId;
-  num: string;          // "01"
-  title: string;        // "about"
-  heading: string;      // big section title
-  meta: string;         // tiny one-liner shown under the index entry
+  num: string;
+  title: string;
+  heading: string;
+  meta: string;
   body: ReactNode;
-  side: ReactNode;
 };
 
 const ENTRIES: Entry[] = [
@@ -38,7 +33,6 @@ const ENTRIES: Entry[] = [
     heading: "A short field guide.",
     meta: "field guide · 4 paragraphs",
     body: <About />,
-    side: <AboutSide />,
   },
   {
     id: "work",
@@ -47,7 +41,6 @@ const ENTRIES: Entry[] = [
     heading: "Where I've been useful.",
     meta: "2 roles · 2024 – 2025",
     body: <Experience />,
-    side: <ExperienceSide />,
   },
   {
     id: "projects",
@@ -56,7 +49,6 @@ const ENTRIES: Entry[] = [
     heading: "Two main systems. One smaller tool.",
     meta: "Ferrum · AI-Det · Bastion",
     body: <Projects />,
-    side: <ProjectsSide />,
   },
   {
     id: "stack",
@@ -65,7 +57,6 @@ const ENTRIES: Entry[] = [
     heading: "The tools I actually reach for.",
     meta: "8 groups · rust · python",
     body: <Skills />,
-    side: <SkillsSide />,
   },
   {
     id: "writing",
@@ -74,16 +65,14 @@ const ENTRIES: Entry[] = [
     heading: "Build journals, not announcements.",
     meta: "3 posts · hashnode",
     body: <Blog />,
-    side: <BlogSide />,
   },
   {
     id: "contact",
     num: "06",
     title: "contact",
     heading: "Send a real message.",
-    meta: "email · github · phone",
+    meta: "email · github",
     body: <Contact />,
-    side: <ContactSide />,
   },
 ];
 
@@ -98,7 +87,6 @@ function readHash(): EntryId {
 export function Desk() {
   const [active, setActive] = useState<EntryId>("about");
 
-  // Sync from URL hash (initial load + back/forward + header link clicks).
   useEffect(() => {
     setActive(readHash());
     const onHash = () => setActive(readHash());
@@ -106,7 +94,7 @@ export function Desk() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  // Keyboard: 1-6 to jump, j/k to cycle. Skip when typing.
+  // Keyboard: 1-6 to jump. (No j/k cycling — number keys are enough.)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -119,25 +107,14 @@ export function Desk() {
       if (n >= 1 && n <= ENTRIES.length) {
         e.preventDefault();
         select(ENTRIES[n - 1].id);
-        return;
-      }
-      if (e.key === "j" || e.key === "ArrowDown") {
-        e.preventDefault();
-        const i = ENTRIES.findIndex((x) => x.id === active);
-        select(ENTRIES[(i + 1) % ENTRIES.length].id);
-      } else if (e.key === "k" || e.key === "ArrowUp") {
-        e.preventDefault();
-        const i = ENTRIES.findIndex((x) => x.id === active);
-        select(ENTRIES[(i - 1 + ENTRIES.length) % ENTRIES.length].id);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [active]);
+  }, []);
 
   const select = (id: EntryId) => {
     if (id === active) return;
-    // Update hash without forcing a scroll jump.
     history.replaceState(null, "", `#${id}`);
     setActive(id);
   };
@@ -152,14 +129,11 @@ export function Desk() {
       className="border-t border-border"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* DESKTOP: two-pane single-viewport layout.
-            We size to fit below the (sticky) header so the user
-            can read everything without scrolling the page. */}
+        {/* DESKTOP */}
         <div className="hidden md:grid md:grid-cols-12 md:gap-x-6">
-          {/* LEFT: § id rail + index */}
           <aside className="col-span-3 py-8 lg:col-span-3">
             <div className="flex items-baseline justify-between font-mono text-[11px] tabular text-muted-foreground">
-              <span>§ index</span>
+              <span>index</span>
               <span className="text-oxide">{String(idx + 1).padStart(2, "0")} / {String(ENTRIES.length).padStart(2, "0")}</span>
             </div>
 
@@ -184,9 +158,7 @@ export function Desk() {
                       ].join(" ")}
                     >
                       <div className="flex items-baseline gap-2 font-mono text-[11px] tabular">
-                        <span
-                          className={isActive ? "text-oxide" : "text-muted-foreground"}
-                        >
+                        <span className={isActive ? "text-oxide" : "text-muted-foreground"}>
                           {e.num}
                         </span>
                         <span
@@ -213,16 +185,11 @@ export function Desk() {
               })}
             </ol>
 
-            {/* keyboard hint */}
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10.5px] tabular text-muted-foreground">
-              <span><kbd className="kbd">1</kbd>–<kbd className="kbd">6</kbd> jump</span>
-              <span><kbd className="kbd">j</kbd>/<kbd className="kbd">k</kbd> next</span>
+            <div className="mt-4 font-mono text-[10.5px] tabular text-muted-foreground">
+              <kbd className="kbd">1</kbd>–<kbd className="kbd">6</kbd> jump to section
             </div>
           </aside>
 
-          {/* RIGHT: reading pane.
-              Internal scroll so the page itself doesn't grow.
-              Height = viewport minus the sticky header (~57px) and a small breathing margin. */}
           <div
             id="desk-pane"
             role="tabpanel"
@@ -234,37 +201,26 @@ export function Desk() {
               className="desk-pane-scroll px-6 py-10 lg:px-8"
               style={{ maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}
             >
-              {/* pane header */}
-              <header className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border pb-5">
-                <div>
-                  <div className="font-mono text-[11px] tabular text-muted-foreground">
-                    § {current.num} / {current.title}{" "}
-                    <span className="text-oxide">·</span>{" "}
-                    <span>
-                      entry {idx + 1} of {ENTRIES.length}
-                    </span>
-                  </div>
-                  <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                    {current.heading}
-                  </h2>
+              <header className="border-b border-border pb-5">
+                <div className="font-mono text-[11px] tabular text-muted-foreground">
+                  {current.num} / {current.title}{" "}
+                  <span className="text-oxide">·</span>{" "}
+                  <span>
+                    entry {idx + 1} of {ENTRIES.length}
+                  </span>
                 </div>
-
-                {/* inline side notes — collapsed into a compact strip */}
-                <div className="hidden font-mono text-[11px] tabular text-muted-foreground lg:flex lg:max-w-[260px] lg:flex-col lg:gap-1 lg:border-l lg:border-border lg:pl-4">
-                  {current.side}
-                </div>
+                <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                  {current.heading}
+                </h2>
               </header>
 
               <div className="mt-7">{current.body}</div>
 
-              {/* pane footer: prev / next inside the panel */}
               <nav className="mt-10 flex items-center justify-between gap-4 border-t border-border pt-5 font-mono text-[12px] tabular">
                 <button
                   type="button"
                   onClick={() =>
-                    select(
-                      ENTRIES[(idx - 1 + ENTRIES.length) % ENTRIES.length].id,
-                    )
+                    select(ENTRIES[(idx - 1 + ENTRIES.length) % ENTRIES.length].id)
                   }
                   className="link inline-flex items-center gap-2 text-foreground"
                 >
@@ -276,9 +232,7 @@ export function Desk() {
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    select(ENTRIES[(idx + 1) % ENTRIES.length].id)
-                  }
+                  onClick={() => select(ENTRIES[(idx + 1) % ENTRIES.length].id)}
                   className="link inline-flex items-center gap-2 text-foreground"
                 >
                   <span>
@@ -292,10 +246,10 @@ export function Desk() {
           </div>
         </div>
 
-        {/* MOBILE: accordion. One entry expanded at a time. */}
+        {/* MOBILE */}
         <div className="md:hidden">
           <div className="py-6 font-mono text-[11px] tabular text-muted-foreground">
-            § desk / index
+            desk / index
           </div>
           <ol className="divide-y divide-border border-y border-border">
             {ENTRIES.map((e) => {
@@ -324,9 +278,6 @@ export function Desk() {
                         {e.heading}
                       </h2>
                       <div className="mt-5">{e.body}</div>
-                      <div className="mt-6 space-y-1 border-t border-border pt-4 font-mono text-[11px] tabular text-muted-foreground">
-                        {e.side}
-                      </div>
                     </div>
                   ) : null}
                 </li>
