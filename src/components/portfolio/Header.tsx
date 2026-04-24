@@ -77,24 +77,21 @@ export function Hero() {
   return (
     <section id="index" className="border-b border-border">
       <div className="mx-auto grid max-w-6xl grid-cols-12 gap-x-6 px-4 pb-8 pt-10 sm:px-6 sm:pb-10 sm:pt-12">
-        {/* left rail */}
-        <aside className="col-span-12 md:col-span-3">
-          <div className="font-mono text-[11px] tabular text-muted-foreground">
-            § 00 / index
-          </div>
-        </aside>
-
-        <div className="col-span-12 md:col-span-6">
-          <div className="font-mono text-[11px] tabular text-muted-foreground">
-            <span className="text-foreground">/index.spec</span>{" "}
+        {/* left: identity + headline */}
+        <div className="col-span-12 md:col-span-8">
+          <div className="flex items-baseline gap-2 font-mono text-[12px]">
+            <span className="dot dot-ok" aria-hidden />
+            <span className="font-semibold tracking-tight text-foreground">
+              aman.chaturvedi
+            </span>
+            <span className="text-muted-foreground">/ engineer</span>
+            <span className="ml-3 text-muted-foreground">/index.spec</span>
             <span className="caret text-oxide">▍</span>
           </div>
 
-          <h1 className="mt-4 max-w-3xl text-balance text-[clamp(1.7rem,3.6vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-foreground">
-            Aman Chaturvedi —
-            <span className="text-muted-foreground"> systems engineer</span>{" "}
-            building privacy-first software in Rust and classical signal
-            processing in Python.
+          <h1 className="mt-5 max-w-3xl text-balance text-[clamp(1.7rem,3.6vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-foreground">
+            Aman Chaturvedi — building privacy-first software in Rust and
+            classical signal processing in Python.
           </h1>
 
           <div className="mt-5 flex flex-wrap items-center gap-2.5 font-mono text-[11px] tabular text-muted-foreground">
@@ -114,18 +111,29 @@ export function Hero() {
               <Github size={13} aria-hidden />
               <span>github.com/aman696</span>
             </a>
+            <a
+              href="https://hashnode.com/@PrivacyAman"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="btn"
+            >
+              <BookOpen size={13} aria-hidden />
+              <span>@PrivacyAman</span>
+            </a>
+            <a href="mailto:caman1744@gmail.com" className="btn">
+              <Mail size={13} aria-hidden />
+              <span>caman1744@gmail.com</span>
+            </a>
           </div>
         </div>
 
         {/* right rail: spec sheet */}
-        <aside className="col-span-12 mt-6 md:col-span-3 md:mt-0">
+        <aside className="col-span-12 mt-6 md:col-span-4 md:mt-0">
           <dl className="space-y-1.5 border-l border-border pl-4 font-mono text-[11px] tabular leading-relaxed">
-            <Spec k="role"      v="systems engineer" />
-            <Spec k="based"     v="Kalyan, IN · IST" />
-            <Spec k="degree"    v="B.Tech CS, 2025" />
-            <Spec k="focus"     v="rust / dsp / privacy" />
-            <Spec k="status"    v={<span className="text-oxide">open to roles</span>} />
-            <Spec k="rev"       v="2026.04 · v1" />
+            <Spec k="based"  v="Kalyan, IN · IST" />
+            <Spec k="degree" v="B.Tech CS, 2025" />
+            <Spec k="focus"  v="rust / dsp / privacy" />
+            <Spec k="status" v={<span className="text-oxide">open to roles</span>} />
           </dl>
         </aside>
       </div>
