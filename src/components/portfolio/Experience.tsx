@@ -1,32 +1,38 @@
+import { Note } from "./Section";
+
 type Role = {
-  company: string;
+  org: string;
   title: string;
   period: string;
   location: string;
-  bullets: string[];
+  brief: string;
+  shipped: string[];
 };
 
 const ROLES: Role[] = [
   {
-    company: "Quant Scientist",
+    org: "Quant Scientist",
     title: "Software Developer Intern",
-    period: "Feb 2024 — Nov 2024",
+    period: "Feb 2024 – Nov 2024",
     location: "Remote",
-    bullets: [
-      "Built InterxTV — a video streaming platform with embedded quizzes, gamification, and progress tracking for paid/free tiers.",
-      "Added real-time analytics and a content management system covering both subscriber and free content workflows.",
-      "Integrated speech-to-text and a sign-language interpreter pipeline; raised measured accessibility coverage by ~30%.",
-      "Automated H5P production with Python + UiPath, cutting manual video preparation effort by ~80%.",
+    brief:
+      "Built InterxTV end-to-end — a video streaming platform with embedded assessment, real-time analytics and an automated H5P production pipeline.",
+    shipped: [
+      "Embedded quizzes and gamification inside the video player; per-user progress tracking for paid and free tiers.",
+      "Real-time analytics + content management for both subscriber and free workflows.",
+      "STT + sign-language interpreter pipeline; measured accessibility coverage up ~30%.",
+      "Python + UiPath automation for H5P production; manual prep effort cut by ~80%.",
     ],
   },
   {
-    company: "AI Gym Tool",
-    title: "Freelance Engineer",
-    period: "Dec 2024 — Feb 2025",
+    org: "Independent",
+    title: "Freelance Engineer — AI Form-Tracking Tool",
+    period: "Dec 2024 – Feb 2025",
     location: "Remote",
-    bullets: [
-      "Built a tool that tracks exercise form, generates workout routines, and produces individualised diet plans.",
-      "Computer-vision + ML pipeline for real-time form analysis; ~25% accuracy improvement over the original baseline.",
+    brief:
+      "Computer-vision tool that tracks exercise form, generates routines, and outputs a diet plan from user inputs.",
+    shipped: [
+      "Real-time pose / form analysis; ~25% accuracy improvement over the original baseline.",
       "Python + MongoDB backend, React frontend, deployed end-to-end.",
     ],
   },
@@ -36,32 +42,30 @@ export function Experience() {
   return (
     <ol className="divide-y divide-border border-y border-border">
       {ROLES.map((r, i) => (
-        <li key={r.company} className="grid grid-cols-12 items-start gap-4 py-8">
-          <div className="col-span-1 font-mono text-xs text-muted-foreground">
-            {String(i + 1).padStart(2, "0")}
-          </div>
+        <li key={r.org} className="grid grid-cols-12 gap-x-4 gap-y-3 py-7">
           <div className="col-span-12 md:col-span-3">
-            <div className="font-mono text-[11px] uppercase tracking-widest text-accent-rust">
-              {r.period}
+            <div className="font-mono text-[11px] tabular text-oxide">
+              {String(i + 1).padStart(2, "0")} · {r.period}
             </div>
-            <div className="mt-1 font-mono text-xs text-muted-foreground">
+            <div className="font-mono text-[11px] tabular text-muted-foreground">
               {r.location.toLowerCase()}
             </div>
           </div>
-          <div className="col-span-12 md:col-span-8">
+          <div className="col-span-12 md:col-span-9">
             <div className="flex flex-wrap items-baseline gap-x-2">
-              <h3 className="font-serif text-2xl tracking-tight text-foreground">
+              <h3 className="text-xl font-semibold tracking-tight text-foreground">
                 {r.title}
               </h3>
-              <span className="font-mono text-xs text-muted-foreground">at</span>
-              <span className="font-serif text-xl italic text-accent-rust">
-                {r.company}
-              </span>
+              <span className="font-mono text-[11px] text-muted-foreground">@</span>
+              <span className="font-mono text-[12px] text-foreground">{r.org}</span>
             </div>
-            <ul className="mt-4 space-y-2 text-pretty text-[15px] leading-relaxed text-foreground/85">
-              {r.bullets.map((b, k) => (
-                <li key={k} className="flex gap-3">
-                  <span className="mt-2 inline-block h-px w-4 shrink-0 bg-accent-rust" />
+            <p className="mt-2 text-pretty text-[15px] leading-relaxed text-muted-foreground">
+              {r.brief}
+            </p>
+            <ul className="mt-3 space-y-1.5 text-[14px] leading-relaxed text-foreground/80">
+              {r.shipped.map((b, k) => (
+                <li key={k} className="grid grid-cols-[14px_1fr] gap-2">
+                  <span className="mt-2 inline-block h-px w-3 self-start bg-oxide" aria-hidden />
                   <span>{b}</span>
                 </li>
               ))}
@@ -70,5 +74,17 @@ export function Experience() {
         </li>
       ))}
     </ol>
+  );
+}
+
+export function ExperienceSide() {
+  return (
+    <>
+      <Note k="employed" v="2024 – 2025" />
+      <Note k="domain"   v="streaming · cv" />
+      <Note k="impact"   v="~80% mech. work cut" />
+      <div className="my-2 rule-h" />
+      <Note k="now"      v={<span className="text-oxide">open to roles</span>} />
+    </>
   );
 }
