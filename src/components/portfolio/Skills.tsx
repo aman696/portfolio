@@ -31,13 +31,5 @@ export function Skills() {
 }
 
 export function SkillsSide() {
-  return (
-    <>
-      <Note k="primary"   v="rust · python" />
-      <Note k="secondary" v="kotlin · c++" />
-      <Note k="learning"  v="WebGPU · MLIR" />
-      <div className="my-2 rule-h" />
-      <Note k="tooling"   v="vim · git · arch" />
-    </>
-  );
+  return null;
 }

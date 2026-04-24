@@ -363,15 +363,5 @@ export function Projects() {
 }
 
 export function ProjectsSide() {
-  return (
-    <>
-      <Note k="featured" v="Ferrum · AI-Det" />
-      <Note k="also"     v="Bastion" />
-      <Note k="archive"  v={<a className="link" href="https://github.com/aman696?tab=repositories" target="_blank" rel="noreferrer noopener">github</a>} />
-      <div className="my-2 rule-h" />
-      <Note k="status"   v={<><span className="dot dot-ok mr-1" /> working</>} />
-      <Note k="status"   v={<><span className="dot dot-warn mr-1" /> partial</>} />
-      <Note k="status"   v={<><span className="dot dot-stub mr-1" /> stub</>} />
-    </>
-  );
+  return null;
 }

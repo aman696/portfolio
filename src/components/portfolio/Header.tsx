@@ -99,9 +99,6 @@ export function Hero() {
               <span>open projects</span>
               <span aria-hidden>→</span>
             </a>
-            <a href="#contact" className="btn">
-              contact
-            </a>
             <a
               href="https://github.com/aman696"
               target="_blank"
@@ -130,7 +127,7 @@ export function Hero() {
         {/* right rail: spec sheet */}
         <aside className="col-span-12 mt-6 md:col-span-4 md:mt-0">
           <dl className="space-y-1.5 border-l border-border pl-4 font-mono text-[11px] tabular leading-relaxed">
-            <Spec k="based"  v="Kalyan, IN · IST" />
+            <Spec k="based"  v="Mumbai, IN · IST" />
             <Spec k="degree" v="B.Tech CS, 2025" />
             <Spec k="focus"  v="rust / dsp / privacy" />
             <Spec k="status" v={<span className="text-oxide">open to roles</span>} />

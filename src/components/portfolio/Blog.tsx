@@ -97,13 +97,5 @@ export function Blog() {
 }
 
 export function BlogSide() {
-  return (
-    <>
-      <Note k="posts"  v="3 published" />
-      <Note k="topic"  v="ai forensics" />
-      <Note k="venue"  v="hashnode" />
-      <div className="my-2 rule-h" />
-      <Note k="rss"    v={<a className="link" href="https://aidetector.hashnode.dev/rss.xml" target="_blank" rel="noreferrer noopener">feed</a>} />
-    </>
-  );
+  return null;
 }

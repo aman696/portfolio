@@ -30,10 +30,12 @@ const ROLES: Role[] = [
     period: "Dec 2024 – Feb 2025",
     location: "Remote",
     brief:
-      "Computer-vision tool that tracks exercise form, generates routines, and outputs a diet plan from user inputs.",
+      "An end-to-end fitness assistant: a computer-vision system that watches the user perform an exercise, scores their form against reference joint angles in real time, and uses those results — plus user inputs like goal, weight, and dietary preference — to generate a personalised workout routine and matching diet plan.",
     shipped: [
-      "Real-time pose / form analysis; ~25% accuracy improvement over the original baseline.",
-      "Python + MongoDB backend, React frontend, deployed end-to-end.",
+      "MediaPipe-based pose estimation pipeline with per-exercise rule sets (depth, alignment, tempo); flagged form errors with corrective cues.",
+      "Improved form-classification accuracy by ~25% over the original baseline by tightening joint-angle thresholds and adding per-rep state machines.",
+      "Routine + diet generator built on the user profile and tracked progress, with macro targets and exercise substitutions.",
+      "Python + FastAPI backend with MongoDB for user data and session history; React frontend; deployed end-to-end.",
     ],
   },
 ];
@@ -78,13 +80,5 @@ export function Experience() {
 }
 
 export function ExperienceSide() {
-  return (
-    <>
-      <Note k="employed" v="2024 – 2025" />
-      <Note k="domain"   v="streaming · cv" />
-      <Note k="impact"   v="~80% mech. work cut" />
-      <div className="my-2 rule-h" />
-      <Note k="now"      v={<span className="text-oxide">open to roles</span>} />
-    </>
-  );
+  return null;
 }
