@@ -1,35 +1,35 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header, Hero } from "@/components/portfolio/Header";
-import { Marquee } from "@/components/portfolio/Marquee";
 import { Section } from "@/components/portfolio/Section";
-import { About } from "@/components/portfolio/About";
-import { Experience } from "@/components/portfolio/Experience";
-import { Projects } from "@/components/portfolio/Projects";
-import { Skills } from "@/components/portfolio/Skills";
-import { Blog } from "@/components/portfolio/Blog";
-import { Contact, Footer } from "@/components/portfolio/Contact";
+import { About, AboutSide } from "@/components/portfolio/About";
+import { Experience, ExperienceSide } from "@/components/portfolio/Experience";
+import { Projects, ProjectsSide } from "@/components/portfolio/Projects";
+import { Skills, SkillsSide } from "@/components/portfolio/Skills";
+import { Blog, BlogSide } from "@/components/portfolio/Blog";
+import { Contact, ContactSide, Footer } from "@/components/portfolio/Contact";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aman Chaturvedi — Engineer · Signals, Systems & Privacy" },
+      { title: "Aman Chaturvedi — systems engineer · Rust, browser engines, image forensics" },
       {
         name: "description",
         content:
-          "Aman Chaturvedi — engineer building Ferrum (a privacy-first browser engine in Rust) and a rule-based AI image detector. Signal processing, systems work, no fluff.",
+          "Aman Chaturvedi — systems engineer building Ferrum, a privacy-first browser engine in Rust, and a 79-feature rule-based AI image detector. Honest accuracy, status tables, citations.",
       },
-      { property: "og:title", content: "Aman Chaturvedi — Engineer" },
+      { property: "og:title", content: "Aman Chaturvedi — systems engineer" },
       {
         property: "og:description",
         content:
-          "Building a privacy-first browser engine in Rust and a rule-based AI image detector that avoids deep learning.",
+          "Privacy-first Rust browser engine and a rule-based AI image detector with no deep-learning backbone.",
       },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Aman Chaturvedi — Engineer" },
+      { name: "twitter:title", content: "Aman Chaturvedi — systems engineer" },
       {
         name: "twitter:description",
-        content: "Signal processing, Rust systems, and privacy-respecting software. github.com/aman696",
+        content:
+          "Rust systems work, classical signal processing, honest changelogs. github.com/aman696",
       },
     ],
   }),
@@ -38,27 +38,26 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="grain min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <Hero />
-      <Marquee />
       <main>
-        <Section id="about" index="01" kicker="About" title="A short field guide.">
+        <Hero />
+        <Section id="about" num="01" slug="about" title="A short field guide." side={<AboutSide />}>
           <About />
         </Section>
-        <Section id="experience" index="02" kicker="Experience" title="Where I've been useful.">
+        <Section id="work" num="02" slug="work" title="Where I've been useful." side={<ExperienceSide />}>
           <Experience />
         </Section>
-        <Section id="projects" index="03" kicker="Selected Work" title="Two main features. A few smaller ones.">
+        <Section id="projects" num="03" slug="projects" title="Two main systems. One smaller tool." side={<ProjectsSide />}>
           <Projects />
         </Section>
-        <Section id="skills" index="04" kicker="Stack" title="The tools I actually reach for.">
+        <Section id="stack" num="04" slug="stack" title="The tools I actually reach for." side={<SkillsSide />}>
           <Skills />
         </Section>
-        <Section id="blog" index="05" kicker="Field Notes" title="Writing about the work.">
+        <Section id="writing" num="05" slug="writing" title="Build journals, not announcements." side={<BlogSide />}>
           <Blog />
         </Section>
-        <Section id="contact" index="06" kicker="Contact" title="Send a real message.">
+        <Section id="contact" num="06" slug="contact" title="Send a real message." side={<ContactSide />}>
           <Contact />
         </Section>
       </main>
