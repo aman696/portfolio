@@ -8,12 +8,13 @@
 /*
  * Aman Chaturvedi — portfolio design system.
  *
- * Brief: an engineering logbook / printed spec-sheet. Two-color, hairline rules,
- * left rail for line numbers and section IDs, right rail for side notes and
- * status flags. No serifs. No marquee. No grain. No floating decoration.
+ * Brief: an engineering logbook / printed spec-sheet — but on warm aged paper
+ * instead of cool blueprint stock. Hairline rules, left rail for section IDs,
+ * right rail for side notes. Subtle paper grain, no decoration.
  *
- * Palette: cool off-white "blueprint paper", deep navy ink, single oxide-rust
- * accent reserved for status flags and footnote markers.
+ * Palette: warm parchment background, deep walnut-iron ink, single oxidized
+ * copper accent for status flags and footnote markers. Theme is "rustic"
+ * (aged paper / patinated metal), not "rust the language".
  *
  * Type: Inter Tight (display + body) + JetBrains Mono (codes / metadata /
  * footnotes / citations). Tabular figures everywhere numbers appear.
@@ -66,32 +67,32 @@
 :root {
   --radius: 2px;
 
-  /* Two-color blueprint paper */
-  --paper:     oklch(0.975 0.006 240);  /* very faint cool off-white */
-  --ink:       oklch(0.18 0.04 250);    /* deep navy ink */
-  --ink-soft:  oklch(0.42 0.03 250);    /* secondary ink for body */
-  --rule:      oklch(0.18 0.04 250 / 0.16);
+  /* Aged parchment paper, walnut-iron ink */
+  --paper:     oklch(0.948 0.018 78);   /* warm cream / aged paper */
+  --ink:       oklch(0.235 0.028 50);   /* deep walnut-iron */
+  --ink-soft:  oklch(0.46 0.025 55);    /* secondary ink, slightly muted */
+  --rule:      oklch(0.235 0.028 50 / 0.18);
 
-  /* Single accent: oxide rust, used only for status flags + footnote markers */
-  --oxide:        oklch(0.55 0.16 38);
-  --oxide-soft:   oklch(0.55 0.16 38 / 0.12);
+  /* Single accent: oxidized copper, used only for status flags + footnote markers */
+  --oxide:        oklch(0.52 0.13 40);
+  --oxide-soft:   oklch(0.52 0.13 40 / 0.12);
 
   /* Status semantics (very small dots only) */
-  --ok:    oklch(0.58 0.13 150);   /* working */
-  --warn:  oklch(0.7 0.14 75);     /* partial */
-  --stub:  oklch(0.55 0.02 250);   /* stub */
+  --ok:    oklch(0.5 0.1 140);     /* moss / working */
+  --warn:  oklch(0.62 0.12 70);    /* amber / partial */
+  --stub:  oklch(0.5 0.015 60);    /* dust / stub */
 
   --background: var(--paper);
   --foreground: var(--ink);
-  --card: oklch(0.99 0.005 240);
+  --card: oklch(0.965 0.014 78);
   --card-foreground: var(--ink);
   --popover: var(--paper);
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--paper);
-  --secondary: oklch(0.95 0.008 240);
+  --secondary: oklch(0.925 0.02 75);
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.95 0.008 240);
+  --muted: oklch(0.925 0.02 75);
   --muted-foreground: var(--ink-soft);
   --accent: var(--oxide);
   --accent-foreground: var(--paper);
@@ -103,27 +104,27 @@
 }
 
 .dark {
-  --paper:     oklch(0.155 0.025 250);
-  --ink:       oklch(0.96 0.008 240);
-  --ink-soft:  oklch(0.7 0.015 240);
-  --rule:      oklch(0.96 0.008 240 / 0.14);
-  --oxide:     oklch(0.72 0.16 45);
-  --oxide-soft: oklch(0.72 0.16 45 / 0.16);
-  --ok:        oklch(0.72 0.14 150);
-  --warn:      oklch(0.78 0.14 75);
-  --stub:      oklch(0.6 0.02 240);
+  --paper:     oklch(0.18 0.012 50);    /* dark walnut */
+  --ink:       oklch(0.93 0.018 80);    /* warm bone */
+  --ink-soft:  oklch(0.7 0.02 70);
+  --rule:      oklch(0.93 0.018 80 / 0.14);
+  --oxide:     oklch(0.7 0.14 45);      /* patinated copper */
+  --oxide-soft: oklch(0.7 0.14 45 / 0.16);
+  --ok:        oklch(0.68 0.12 140);
+  --warn:      oklch(0.74 0.13 70);
+  --stub:      oklch(0.6 0.015 60);
 
   --background: var(--paper);
   --foreground: var(--ink);
-  --card: oklch(0.18 0.03 250);
+  --card: oklch(0.21 0.015 50);
   --card-foreground: var(--ink);
   --popover: var(--paper);
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--paper);
-  --secondary: oklch(0.2 0.03 250);
+  --secondary: oklch(0.23 0.018 50);
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.2 0.03 250);
+  --muted: oklch(0.23 0.018 50);
   --muted-foreground: var(--ink-soft);
   --accent: var(--oxide);
   --accent-foreground: var(--paper);
