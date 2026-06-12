@@ -29,7 +29,3 @@ export function Skills() {
     </dl>
   );
 }
-
-export function SkillsSide() {
-  return null;
-}

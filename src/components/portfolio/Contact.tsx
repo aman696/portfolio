@@ -62,10 +62,6 @@ export function Contact() {
   );
 }
 
-export function ContactSide() {
-  return null;
-}
-
 export function Footer() {
   return (
     <footer className="border-t border-border">

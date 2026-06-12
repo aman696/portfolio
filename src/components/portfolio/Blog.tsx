@@ -95,7 +95,3 @@ export function Blog() {
     </div>
   );
 }
-
-export function BlogSide() {
-  return null;
-}

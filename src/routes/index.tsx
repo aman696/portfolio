@@ -3,7 +3,8 @@ import { Hero } from "@/components/portfolio/Header";
 import { Desk } from "@/components/portfolio/Desk";
 import { Footer } from "@/components/portfolio/Contact";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/")(
+{
   head: () => ({
     meta: [
       { title: "Aman Chaturvedi — systems engineer · Rust, browser engines, image forensics" },

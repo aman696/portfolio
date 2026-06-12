@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { About } from "./About";
 import { Experience } from "./Experience";
 import { Projects } from "./Projects";
@@ -86,15 +86,23 @@ function readHash(): EntryId {
 
 export function Desk() {
   const [active, setActive] = useState<EntryId>("about");
+  const [mobileOpen, setMobileOpen] = useState<EntryId | null>(null);
+  const paneRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setActive(readHash());
-    const onHash = () => setActive(readHash());
+    const initial = readHash();
+    setActive(initial);
+    setMobileOpen(initial);
+    const onHash = () => {
+      const h = readHash();
+      setActive(h);
+      setMobileOpen(h);
+    };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  // Keyboard: 1-6 to jump. (No j/k cycling — number keys are enough.)
+  // Keyboard: 1-6 to jump.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -117,6 +125,20 @@ export function Desk() {
     if (id === active) return;
     history.replaceState(null, "", `#${id}`);
     setActive(id);
+    // Scroll pane to top on section change
+    if (paneRef.current) {
+      paneRef.current.scrollTo({ top: 0, behavior: "instant" });
+    }
+  };
+
+  const toggleMobile = (id: EntryId) => {
+    if (mobileOpen === id) {
+      setMobileOpen(null);
+    } else {
+      setMobileOpen(id);
+      history.replaceState(null, "", `#${id}`);
+      setActive(id);
+    }
   };
 
   const current = ENTRIES.find((e) => e.id === active) ?? ENTRIES[0];
@@ -131,14 +153,14 @@ export function Desk() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* DESKTOP */}
         <div className="hidden md:grid md:grid-cols-12 md:gap-x-6">
-          <aside className="col-span-3 py-8 lg:col-span-3">
+          <aside className="col-span-3 py-6 lg:col-span-3">
             <div className="flex items-baseline justify-between font-mono text-[11px] tabular text-muted-foreground">
               <span>index</span>
               <span className="text-oxide">{String(idx + 1).padStart(2, "0")} / {String(ENTRIES.length).padStart(2, "0")}</span>
             </div>
 
             <ol
-              className="mt-4 divide-y divide-border border-y border-border"
+              className="mt-3 divide-y divide-border border-y border-border"
               role="tablist"
               aria-label="Sections"
             >
@@ -149,11 +171,12 @@ export function Desk() {
                     <button
                       type="button"
                       role="tab"
+                      id={`tab-${e.id}`}
                       aria-selected={isActive}
                       aria-controls="desk-pane"
                       onClick={() => select(e.id)}
                       className={[
-                        "group block w-full px-1 py-2.5 text-left transition-colors",
+                        "group block w-full px-1 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-oxide focus-visible:outline-offset-[-2px]",
                         isActive ? "bg-muted/40" : "hover:bg-muted/30",
                       ].join(" ")}
                     >
@@ -176,7 +199,7 @@ export function Desk() {
                           </span>
                         ) : null}
                       </div>
-                      <div className="mt-0.5 pl-6 font-mono text-[10.5px] tabular text-muted-foreground">
+                      <div className="mt-0.5 pl-6 font-mono text-[10px] tabular text-muted-foreground">
                         {e.meta}
                       </div>
                     </button>
@@ -185,7 +208,7 @@ export function Desk() {
               })}
             </ol>
 
-            <div className="mt-4 font-mono text-[10.5px] tabular text-muted-foreground">
+            <div className="mt-3 font-mono text-[10px] tabular text-muted-foreground">
               <kbd className="kbd">1</kbd>–<kbd className="kbd">6</kbd> jump to section
             </div>
           </aside>
@@ -197,11 +220,11 @@ export function Desk() {
             className="col-span-9 border-l border-border"
           >
             <div
-              key={active}
-              className="desk-pane-scroll px-6 py-10 lg:px-8"
-              style={{ maxHeight: "calc(100vh - 64px)", overflowY: "auto" }}
+              ref={paneRef}
+              className="desk-pane-scroll px-5 py-6 lg:px-7"
+              style={{ maxHeight: "calc(100vh - 52px)", overflowY: "auto" }}
             >
-              <header className="border-b border-border pb-5">
+              <header className="border-b border-border pb-4">
                 <div className="font-mono text-[11px] tabular text-muted-foreground">
                   {current.num} / {current.title}{" "}
                   <span className="text-oxide">·</span>{" "}
@@ -209,20 +232,22 @@ export function Desk() {
                     entry {idx + 1} of {ENTRIES.length}
                   </span>
                 </div>
-                <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                <h2 className="mt-1.5 text-balance text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                   {current.heading}
                 </h2>
               </header>
 
-              <div className="mt-7">{current.body}</div>
+              <div className="desk-entry-animate mt-5" key={active}>
+                {current.body}
+              </div>
 
-              <nav className="mt-10 flex items-center justify-between gap-4 border-t border-border pt-5 font-mono text-[12px] tabular">
+              <nav className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-4 font-mono text-[12px] tabular">
                 <button
                   type="button"
                   onClick={() =>
                     select(ENTRIES[(idx - 1 + ENTRIES.length) % ENTRIES.length].id)
                   }
-                  className="link inline-flex items-center gap-2 text-foreground"
+                  className="link inline-flex items-center gap-2 text-foreground focus-visible:outline-2 focus-visible:outline-oxide"
                 >
                   <span aria-hidden>←</span>
                   <span>
@@ -233,7 +258,7 @@ export function Desk() {
                 <button
                   type="button"
                   onClick={() => select(ENTRIES[(idx + 1) % ENTRIES.length].id)}
-                  className="link inline-flex items-center gap-2 text-foreground"
+                  className="link inline-flex items-center gap-2 text-foreground focus-visible:outline-2 focus-visible:outline-oxide"
                 >
                   <span>
                     {ENTRIES[(idx + 1) % ENTRIES.length].num}{" "}
@@ -248,19 +273,19 @@ export function Desk() {
 
         {/* MOBILE */}
         <div className="md:hidden">
-          <div className="py-6 font-mono text-[11px] tabular text-muted-foreground">
+          <div className="py-4 font-mono text-[11px] tabular text-muted-foreground">
             desk / index
           </div>
           <ol className="divide-y divide-border border-y border-border">
             {ENTRIES.map((e) => {
-              const isActive = e.id === active;
+              const isOpen = mobileOpen === e.id;
               return (
                 <li key={e.id}>
                   <button
                     type="button"
-                    aria-expanded={isActive}
-                    onClick={() => select(isActive ? active : e.id)}
-                    className="flex w-full items-baseline gap-3 px-1 py-4 text-left"
+                    aria-expanded={isOpen}
+                    onClick={() => toggleMobile(e.id)}
+                    className="flex w-full items-baseline gap-3 px-1 py-3 text-left focus-visible:outline-2 focus-visible:outline-oxide"
                   >
                     <span className="font-mono text-[11px] tabular text-oxide">
                       {e.num}
@@ -269,15 +294,15 @@ export function Desk() {
                       {e.title}
                     </span>
                     <span className="ml-auto font-mono text-[10.5px] tabular text-muted-foreground">
-                      {isActive ? "−" : "+"}
+                      {isOpen ? "−" : "+"}
                     </span>
                   </button>
-                  {isActive ? (
-                    <div className="px-1 pb-8">
-                      <h2 className="text-balance text-2xl font-semibold tracking-tight text-foreground">
+                  {isOpen ? (
+                    <div className="desk-entry-animate px-1 pb-6">
+                      <h2 className="text-balance text-xl font-semibold tracking-tight text-foreground">
                         {e.heading}
                       </h2>
-                      <div className="mt-5">{e.body}</div>
+                      <div className="mt-4">{e.body}</div>
                     </div>
                   ) : null}
                 </li>

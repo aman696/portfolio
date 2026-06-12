@@ -1,38 +1,32 @@
 export function About() {
   return (
-    <div className="space-y-6 text-pretty text-[15px] leading-relaxed text-foreground/85">
+    <div className="space-y-4 text-pretty text-[15px] leading-relaxed text-foreground/85">
       <p>
-        I'm a CS engineer (B.Tech, Acropolis Institute of Technology, Indore — 2025).
-        I work on systems software where the design has to be right because you
-        can't paper over a flawed architecture with a UI refresh later.
+        CS engineer (B.Tech, Acropolis Institute of Technology, Indore — 2025).
+        I gravitate toward problems where the architecture has to be right from
+        the start — the kind where you can't paper over structural mistakes with
+        a UI refresh later.
       </p>
       <p>
-        Two threads run through everything I build. First — privacy and security
-        belong in the architecture, not in a settings toggle. In Ferrum every
-        socket call funnels through a single <code className="font-mono text-[13px] text-foreground">NetworkContext</code>;
-        no other crate is allowed to touch the network, so there is no path for
-        a bug or a contributor to bypass policy. Second — classical methods
-        deserve a real shot before the neural net comes out. The AI image
-        detector ships with nine analyzers from published forensics papers and
-        an SVM on top, no transformer in sight.
+        Two principles run through my work. Privacy and security belong in the
+        architecture, not behind a settings toggle. And classical methods deserve
+        a real shot before reaching for a neural net. Both are design
+        constraints, not afterthoughts.
       </p>
       <p>
-        I keep an honest changelog. The blog post about my detector dropping
-        from 99.2% accuracy to 84.8% is the most-read thing I've written —
-        because the second number is the one you can trust on a real Instagram
-        screenshot. I'd rather publish that than a benchmark.
+        I keep an honest changelog. My most-read blog post is about my detector
+        dropping from 99.2% to 84.8% accuracy — because the second number is
+        the one you can trust on a real Instagram screenshot. I'd rather publish
+        that than a benchmark.
       </p>
       <p>
-        Outside of code: Rust 2024, MPL 2.0 on Ferrum, CI on Linux + Windows,
-        no <code className="font-mono text-[13px] text-foreground">unwrap()</code>{" "}
+        Engineering habits: Rust 2024, MPL 2.0, CI on Linux + Windows, no{" "}
+        <code className="font-mono text-[13px] text-foreground">unwrap()</code>{" "}
         in library code, every public item documented, session log per work
-        session, <code className="font-mono text-[13px] text-foreground">cargo audit</code>{" "}
-        in CI. The discipline is the project.
+        session,{" "}
+        <code className="font-mono text-[13px] text-foreground">cargo audit</code>{" "}
+        in CI.
       </p>
     </div>
   );
-}
-
-export function AboutSide() {
-  return null;
 }

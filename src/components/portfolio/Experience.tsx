@@ -78,7 +78,3 @@ export function Experience() {
     </ol>
   );
 }
-
-export function ExperienceSide() {
-  return null;
-}
