@@ -1,5 +1,7 @@
 import { Github, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { FerrumTrace } from "./FerrumTrace";
+import { DetectorDemo } from "./DetectorDemo";
 
 
 type Status = "ok" | "warn" | "stub";
@@ -22,6 +24,8 @@ type Project = {
   shipped: string[];
   /** Optional crate / module status table */
   table?: { heading: [string, string, string]; rows: CrateRow[] };
+  /** Optional interactive demo panel + caption */
+  demo?: { caption: string; node: ReactNode };
   /** Optional citation strip */
   citations?: CitationRow[];
   /** Optional changelog strip */
@@ -78,6 +82,11 @@ const FERRUM: Project = {
       { name: "crates/browser",  what: "Top-level binary",                      status: "warn", note: "fetches URL · sample HTML fallback" },
     ],
   },
+  demo: {
+    caption:
+      "Watch a request move through the net crate's gates — or get killed by one. Pick a scenario.",
+    node: <FerrumTrace />,
+  },
   changelog: [
     { date: "2026-04",     line: "net crate hardening pass · 50 MB response cap, redirect downgrade guard." },
     { date: "2026-03",     line: "Boa audit completed (docs/decisions/boa-audit.md) — no V8/SpiderMonkey." },
@@ -126,6 +135,11 @@ const AIDET: Project = {
     "CLI for single image, batch folder, training, evaluation, real screenshot generation via Playwright.",
     "83+ pytest tests · per-analyzer plain-English explanations.",
   ],
+  demo: {
+    caption:
+      "Three real runs of the model, replayed with unedited scores — including one it gets wrong.",
+    node: <DetectorDemo />,
+  },
   citations: [
     { paper: "Durall et al. — Unmasking DeepFakes with simple Features", year: "2020", impl: "fft_analyzer.py · 4 features" },
     { paper: "Corvi et al. — Intriguing Properties of Synthetic Images", year: "2023", impl: "eigen_analyzer.py · 12 features" },
@@ -266,6 +280,17 @@ function ProjectBlock({ p }: { p: Project }) {
           </ul>
         </div>
 
+        {/* interactive demo */}
+        {p.demo ? (
+          <div className="col-span-12">
+            <div className="label mb-2">try it</div>
+            <p className="mb-3 max-w-3xl text-pretty text-[14px] leading-relaxed text-muted-foreground">
+              {p.demo.caption}
+            </p>
+            {p.demo.node}
+          </div>
+        ) : null}
+
         {/* status table */}
         {p.table ? (
           <div className="col-span-12">
@@ -360,8 +385,4 @@ export function Projects() {
       ))}
     </div>
   );
-}
-
-export function ProjectsSide() {
-  return null;
 }
