@@ -33,7 +33,7 @@ export const Route = createRootRoute({
       { name: "description", content: "Aman Chaturvedi — systems engineer building privacy-first software in Rust and classical signal processing in Python." },
       { name: "author", content: "Aman Chaturvedi" },
       { property: "og:title", content: "Aman Chaturvedi — systems engineer" },
-      { property: "og:description", content: "Privacy-first Rust browser engine and a rule-based AI image detector with no deep-learning backbone." },
+      { property: "og:description", content: "Privacy-first Rust browser engine and a unified AI image detector fusing classical forensics with a frozen DINOv2 embedding." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

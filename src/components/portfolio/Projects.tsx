@@ -104,65 +104,78 @@ const AIDET: Project = {
   no: "P-02",
   name: "AI Image Detector",
   oneLine:
-    "Rule-based detection of AI-generated images using nine published forensics methods, an SVM, and a separate specialist model for screenshots.",
+    "A unified detector for fully AI-generated images: classical forensic features fused with a frozen DINOv2 embedding, feeding a calibrated SVM. Live, free, and private at humanorai.online.",
   language: "Python",
   repo: "https://github.com/aman696/aidetector",
-  blog: "https://aidetector.hashnode.dev",
+  blog: "https://humanorai.online",
   what: (
     <>
       <p>
-        Built on published research. The constraint was deliberate: see how far
-        classical signal processing can go before reaching for a neural net.
-        Nine analyzers extract 79 features per image, then a single SVM
-        decides. Plus a 15-feature{" "}
-        <span className="text-foreground">RIGID</span> drift band that measures
-        how stable each feature is when you add Gaussian noise — AI images and
-        real photos drift differently.
+        One model, one 855-dimensional feature vector:{" "}
+        <span className="text-foreground">85</span> hand-crafted forensic
+        features (FFT power spectrum, RGB-covariance eigenvalues, DCT/JPEG
+        statistics, PRNU-style noise residuals, ELA, gradients, PatchCraft
+        texture, NPR up-sampling residue) plus a{" "}
+        <span className="text-foreground">768-dim frozen DINOv2 ViT-B/14</span>{" "}
+        embedding and a 2-dim RIGID drift signal. A calibrated RBF SVM
+        (group-aware sigmoid calibration) turns that into one probability.
       </p>
       <p>
-        Screenshots needed their own model. The main detector was failing on
-        screenshots for the right reasons (no camera-specific signals), so I
-        trained a separate 15-feature SVM on screenshot data only. It hits
-        96.6% on AI screenshots.
+        It began as a "how far can classical signal processing go" experiment.
+        The honest answer became the architecture: the classical-only model
+        reaches 0.863 ROC-AUC; adding the embedding lifts it to{" "}
+        <span className="text-foreground">0.940</span>. The classical model is
+        kept as an automatic fallback when PyTorch isn't installed — no separate
+        screenshot mode, no toggles.
       </p>
     </>
   ),
   shipped: [
-    "Main SVM: 79 features across 9 analyzers · cuML on RTX 4060 + 16-core CPU feature extraction.",
-    "Screenshot specialist SVM: 15 features (GLCM, LBP, Haar wavelets, FFT radial slope, histogram bimodality).",
-    "JPEG augmentation training pipeline (Q=70/Q=80/0.75× resize) — ITW-SM 2025 recipe.",
-    "FastAPI web UI with drag-and-drop, plain-English per-method scores, screenshot toggle.",
-    "CLI for single image, batch folder, training, evaluation, real screenshot generation via Playwright.",
-    "83+ pytest tests · per-analyzer plain-English explanations.",
+    "Unified 855-dim model (85 classical + 768 DINOv2 + 2 RIGID) · calibrated probability out, not a raw score.",
+    "Live service at humanorai.online — no sign-up, uploads deleted right after scanning.",
+    "Held-out test: 0.940 ROC-AUC, 0.864 accuracy, 0.715 detection @ 5% false-alarm (6,414 rows, base-image-disjoint).",
+    "Public dataset on Hugging Face (aman213/aidetector-data) · 4,271 base images across 34 generator families.",
+    "Reproducibility record (experiment_v1.json): dataset hash, seeds, hyperparameters, feature version.",
+    "Classical-only fallback runs without torch · Docker + FastAPI deploy with rate limiting.",
   ],
   demo: {
     caption:
-      "Three real runs of the model, replayed with unedited scores — including one it gets wrong.",
+      "Three real runs of the unified model, replayed with unedited scores — including a held-out Flux image it gets wrong.",
     node: <DetectorDemo />,
   },
+  table: {
+    heading: ["model", "held-out metrics", "status"],
+    rows: [
+      { name: "unified (855)",      what: "0.940 ROC-AUC · 0.864 acc · 0.715 Pd@5%FAR", status: "ok",   note: "shipped" },
+      { name: "classical-only (85)", what: "0.863 ROC-AUC · 0.781 acc — torch-free fallback", status: "warn", note: "fallback" },
+      { name: "clean AUC gate",     what: "0.947 vs 0.95 target",                    status: "warn", note: "narrowly unmet" },
+      { name: "held-out Flux Pd",   what: "0.513 vs 0.60 target — rectified-flow blind spot", status: "stub", note: "unmet, disclosed" },
+    ],
+  },
   citations: [
-    { paper: "Durall et al. — Unmasking DeepFakes with simple Features", year: "2020", impl: "fft_analyzer.py · 4 features" },
-    { paper: "Corvi et al. — Intriguing Properties of Synthetic Images", year: "2023", impl: "eigen_analyzer.py · 12 features" },
-    { paper: "Frank et al. — Frequency Analysis for Deep Fake Recognition", year: "ICML 2020", impl: "dct_analyzer.py · 8 features" },
-    { paper: "Gragnaniello et al. — Are GAN images easy to detect?", year: "ICME 2021", impl: "noise_analyzer.py · 11 features" },
-    { paper: "Gragnaniello et al. — Raising the Bar of AI-image Detection", year: "CVPR 2023", impl: "gradient_analyzer.py · 5 features" },
-    { paper: "Zhong et al. — PatchCraft", year: "2023", impl: "patchcraft_analyzer.py · 3 features" },
-    { paper: "RIGID — Training-Free Detection via Feature Drift", year: "2024", impl: "_compute_drift_features() · 15 features" },
-    { paper: "Konstantinidou et al. — ITW-SM In-the-Wild Social Media", year: "2025", impl: "augment_dataset_with_jpeg()" },
-    { paper: "Ng / Thongkamwitoon — recaptured image forensics", year: "—", impl: "screenshot_classifier.py · 15 features" },
+    { paper: "Oquab et al. — DINOv2: Learning Robust Visual Features", year: "2024", impl: "vit_base_patch14_dinov2 (frozen) · 768 dims" },
+    { paper: "Durall et al. — Unmasking DeepFakes with simple Features", year: "2020", impl: "fft_analyzer.py" },
+    { paper: "Corvi et al. — Intriguing Properties of Synthetic Images", year: "2023", impl: "eigen_analyzer.py" },
+    { paper: "Frank et al. — Frequency Analysis for Deep Fake Recognition", year: "ICML 2020", impl: "dct_analyzer.py" },
+    { paper: "Gragnaniello et al. — Are GAN images easy to detect?", year: "ICME 2021", impl: "noise_analyzer.py" },
+    { paper: "Tan et al. — NPR: Neighboring Pixel Relationships", year: "CVPR 2024", impl: "npr up-sampling residue" },
+    { paper: "Zhong et al. — PatchCraft", year: "2023", impl: "patchcraft_analyzer.py" },
+    { paper: "RIGID — Training-Free Detection via Feature Drift", year: "2024", impl: "embedding-drift dims" },
+    { paper: "Mitchell et al. — Model Cards for Model Reporting", year: "2019", impl: "MODEL_CARD.md structure" },
   ],
   changelog: [
-    { date: "2026-03", line: "Screenshot specialist SVM shipped — 96.6% on AI screenshots (28/29)." },
-    { date: "2026-02", line: "Honest accuracy correction: 99.2% → 84.8% after JPEG augmentation. Blog post." },
-    { date: "2026-02", line: "First public release · 9 analyzers · 79-feature main SVM." },
+    { date: "2026-06", line: "Unified v2 shipped: DINOv2 embedding fusion lifts ROC-AUC 0.863 → 0.940. Live at humanorai.online." },
+    { date: "2026-06", line: "Dataset published on Hugging Face; model card discloses three unmet acceptance gates." },
+    { date: "2026-06", line: "Code audit: group-aware calibration fix; EXIF-permutation leak check (AUC drop ≈ 0)." },
+    { date: "2026-02", line: "Honest accuracy correction: 99.2% → 84.8% after JPEG augmentation (v1 baseline)." },
   ],
   limits: [
-    "Instagram Reels / TikTok / video-frame screenshots fail in both models — H.264 smoothing reads as AI texture (open 4th-category problem).",
-    "Main model trained on ~50 real + ~51 AI images; limited generalization to novel generators.",
-    "AI images with injected EXIF can partially fool metadata analysis.",
-    "Sub-256 px images reduce PatchCraft + FFT reliability.",
+    "Rectified-flow generators (Flux, SD3) are the headline blind spot — held-out Flux ranks at 0.811 AUC, ~chance detection.",
+    "Real-image diversity is narrow: all reals are COCO/OpenFake photos, so the 5%-FAR point only holds for photographic reals.",
+    "Instagram Reel / TikTok / YouTube video-frame screenshots are misclassified — video-codec textures are a separate problem.",
+    "Three of its own absolute acceptance gates are unmet, and reported as such; effective sample ≈ 802 base images.",
   ],
-  stack: ["Python 3.8+", "scikit-learn", "cuML", "FastAPI", "OpenCV", "PyWavelets", "Playwright", "pytest"],
+  stack: ["Python 3.10+", "PyTorch", "timm / DINOv2", "scikit-learn", "FastAPI", "OpenCV", "Docker", "Hugging Face"],
 };
 
 const BASTION: Project = {

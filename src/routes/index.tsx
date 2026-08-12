@@ -11,13 +11,13 @@ export const Route = createFileRoute("/")(
       {
         name: "description",
         content:
-          "Aman Chaturvedi — systems engineer building Ferrum, a privacy-first browser engine in Rust, and a 79-feature rule-based AI image detector. Honest accuracy, status tables, citations.",
+          "Aman Chaturvedi — systems engineer building Ferrum, a privacy-first browser engine in Rust, and a unified AI image detector (classical forensics + DINOv2, 0.94 ROC-AUC) live at humanorai.online. Honest accuracy, status tables, citations.",
       },
       { property: "og:title", content: "Aman Chaturvedi — systems engineer" },
       {
         property: "og:description",
         content:
-          "Privacy-first Rust browser engine and a rule-based AI image detector with no deep-learning backbone.",
+          "Privacy-first Rust browser engine and a unified AI image detector fusing classical forensics with a frozen DINOv2 embedding.",
       },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary" },

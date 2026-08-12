@@ -3,8 +3,8 @@
 const GROUPS: { label: string; items: string[] }[] = [
   { label: "languages",   items: ["Rust 2024", "Python", "C++", "Kotlin", "TypeScript"] },
   { label: "rust stack",  items: ["tokio", "rustls", "hickory-resolver", "bumpalo", "html5ever", "cssparser", "Boa (planned)"] },
-  { label: "ml / dsp",    items: ["scikit-learn", "cuML (RTX 4060)", "NumPy", "SciPy", "PyWavelets", "OpenCV", "Pillow"] },
-  { label: "backend",     items: ["FastAPI", "Uvicorn", "Flask"] },
+  { label: "ml / dsp",    items: ["PyTorch", "timm / DINOv2", "scikit-learn", "cuML (RTX 4060)", "NumPy", "SciPy", "OpenCV"] },
+  { label: "backend",     items: ["FastAPI", "Uvicorn", "Docker", "Flask"] },
   { label: "data",        items: ["MongoDB", "MySQL", "PostgreSQL"] },
   { label: "ops / qa",    items: ["pytest", "Playwright", "GitHub Actions", "cargo audit", "clippy -D warnings"] },
   { label: "android",     items: ["Kotlin", "Accessibility Services"] },
